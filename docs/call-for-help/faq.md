@@ -43,7 +43,7 @@ Requests are delivered to the communication platform your staff already use, suc
 No. Staff respond from the communication platform they already use. For example, they claim a request from an interactive adaptive card in Microsoft Teams, from a To-Do in Zebra Workcloud Sync, or by voice over a two-way radio with [SYNQ Radio](../radio/radio-atc.md). See [Communication Platform](../requirements.md#communication-platform).
 
 ### Can requests be announced over our two-way radios?
-Yes. SYNQ Radio reads requests aloud over the radio, and associates can claim them by voice, for example by saying "I'm on it". See [Radio Air Traffic Control](../radio/radio-atc.md).
+Yes. SYNQ Radio reads requests aloud over the radio, and associates can claim them by voice, for example by saying "I've got it". See [Radio Air Traffic Control](../radio/radio-atc.md).
 
 ### Can different requests go to different teams?
 Yes. Each call button and digital call button can send requests to its own channel, such as Automotive, Deli or Paint, and its escalations to a separate management channel. Anything without its own channel goes to your default channels. See [Channels](./settings.md#channels).

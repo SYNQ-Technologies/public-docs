@@ -37,8 +37,8 @@ You can also announce repeat alerts for requests that are still waiting. See [Ca
 
 ### Associate Voice Actions
 An associate can claim a Call for Help request by speaking numerous variations of the following into their radio:
-- I'm on it
 - I've got it
+- I'm on it
 - I'll do it
 
 An associate can indicate that they are on their way to service a Call for Help request by speaking numerous variations of the following into their radio:
