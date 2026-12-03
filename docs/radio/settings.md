@@ -361,11 +361,23 @@ To configure a code word:
    - __Cancel Response__: An optional message to read aloud over the radio when the action is cancelled.
    - __Completed Response__: An optional message to read aloud over the radio once the code word action has completed.
    - __Teams Webhook URL__: An optional URL of a Microsoft Teams incoming webhook. When specified, a message is posted to the Teams channel as the action following a code word detection. See [Create an Incoming Webhook](https://learn.microsoft.com/en-us/microsoftteams/platform/webhooks-and-connectors/how-to/add-incoming-webhook) in the Microsoft Teams documentation for instructions on setting up a webhook for your channel.
-   - __Teams Message__: The formatted message to post to Microsoft Teams. The text you enter will be rendered as the text content of an adaptive card `TextBlock`. Teams supports basic Markdown formatting, so you can use bold, italics, lists, and quotes to make the message easier to read. The message can also include a `{{message}}` token, which is replaced with the entire transcription that triggered the code word. For example, the following posts the name of the code word in bold, followed by the transcription that triggered it as a quote on its own line:
+   - __Teams Message__: The formatted message to post to Microsoft Teams. The text you enter will be rendered as the text content of an adaptive card `TextBlock`. Teams supports basic Markdown formatting, so you can use bold, italics, lists, and quotes to make the message easier to read. The message can also include the following placeholders, which are replaced when the message is posted:
+      - `{{message}}`: The entire transcription that triggered the code word.
+      - `{{code_word}}`: The __Name__ of the code word.
+      - `{{edge_name}}`: The name of the edge device that heard the code word.
+      - `{{edge_id}}`: The unique ID of the edge device, encoded so it can be used in a URL.
+      - `{{timestamp}}`: The time of the transcription that triggered the code word, in ISO 8601 format, in UTC. For example, `2026-12-03T14:05:00.000Z`.
+
+      Markdown characters in the `{{message}}`, `{{code_word}}` and `{{edge_name}}` values are escaped, so they appear as typed rather than changing the formatting of your message.
+
+      For example, the following posts the name of the code word in bold and the edge device that heard it, followed by the transcription that triggered it as a quote on its own line, and a link that opens the transcript at the time of the transcription:
       ```md
-      __Code Red__ code word received by radio.
+      __{{code_word}}__ code word received by radio ({{edge_name}}).
       >{{message}}
+
+      [Open transcript](https://synq-voice.lemonhill-4dfb2d3c.canadacentral.azurecontainerapps.io/#/transcripts/{{edge_id}}/{{timestamp}})
       ```
+      Replace the base URL in the link with your SYNQ Radio instance URL.
 4. Click the __OK__ button on the dialog.
 5. Click the __Save__ button on the form to commit your changes.
 
