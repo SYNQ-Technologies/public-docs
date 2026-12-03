@@ -251,39 +251,57 @@ To configure an agent:
    - `Generic`
    - `OpenAI`
    - `Watson`
-4. Depending on the selected type different configuration settings apply.
-   - __Azure OpenAI__
-     - __Name__: The name of your agent.
-     - __Aliases__: Alternate names or name spellings of your agent.
-     - __Endpoint__: The Azure URL endpoint where your agent is hosted. For example `https://example-resource.azure.openai.com/`
-     - __API Key__: The Azure OpenAI API Key.
-     - __Deployment__: The name of your Azure OpenAI deployment.
-     - __Version__: The API version to use when communicating with your agent. For example, `2024-10-21`.
-     - __Model__: The Model ID used to generate responses. For example, `gpt-4o-mini`.
-     - __Session Timeout__: The time in seconds that the agent remains active after it is awoken. Once awake, you can continue a conversation with the agent without saying the agent's name or alias each time you address it. The default is 30 seconds.
-     - Click __Add Message__.
-       - Add messages that represent the system prompts for your agent.
-   - __Generic__
-     - __Name__: The name of your agent.
-     - __Aliases__: Alternate names or name spellings of your agent.
-     - __Endpoint__: The URL endpoint where your agent is hosted.
-     - __Secret__: The secret used to apply HMAC signatures to requests from SYNQ Radio to the agent endpoint.
-   - __OpenAI__
-     - __Name__: The name of your agent.
-     - __Aliases__: Alternate names or name spellings of your agent.
-     - __Endpoint__: The URL endpoint where your agent is hosted.
-     - __API Key__: The OpenAI API Key.
-     - __Model__: The Model ID used to generate responses. For example, `gpt-4o-mini`.
-     - Click __Add Message__.
-       - Add messages that represent the system prompts for your agent.
-   - __Watson__
-     - __Name__: The name of your agent.
-     - __Service URL__: The base URL for the Watson service where your Watson agent is hosted.
-     - __Assistant ID__: The ID of your Watson assistant.
-     - __Environment ID__: The environment ID of the environment where the assistant is deployed.
-     - __Version__: The API version date to use with the service, in "YYYY-MM-DD" format.
+4. Configure the settings for the selected type:
+   - [Azure OpenAI Agent](#azure-openai-agent)
+   - [Generic Agent](#generic-agent)
+   - [OpenAI Agent](#openai-agent)
+   - [Watson Agent](#watson-agent)
 5. Click the __OK__ button on the dialog.
 6. Click the __Save__ button on the form to commit your changes.
+
+#### Azure OpenAI Agent
+- __Name__: The name of your agent.
+- __Aliases__: Alternate names or name spellings of your agent.
+- __Endpoint__: The Azure URL endpoint where your agent is hosted. For example `https://example-resource.azure.openai.com/`
+- __API Key__: The Azure OpenAI API Key.
+- __Deployment__: The name of your Azure OpenAI deployment.
+- __Version__: The API version to use when communicating with your agent. For example, `2024-10-21`.
+- __Model__: The Model ID used to generate responses. For example, `gpt-4o-mini`.
+- __Session Timeout__: The time in seconds that the agent remains active after it is awoken. Once awake, you can continue a conversation with the agent without saying the agent's name or alias each time you address it. The default is 30 seconds.
+- Click __Add Message__.
+  - Add messages that represent the system prompts for your agent.
+
+Azure OpenAI agents can also use [MCP servers](#mcp-servers).
+
+#### Generic Agent
+- __Name__: The name of your agent.
+- __Aliases__: Alternate names or name spellings of your agent.
+- __Endpoint__: The URL endpoint where your agent is hosted.
+- __Secret__: The secret used to apply HMAC signatures to requests from SYNQ Radio to the agent endpoint.
+
+The endpoint must be a service you build to SYNQ Radio's specification. See [Implementing a Generic Agent](#implementing-a-generic-agent).
+
+#### OpenAI Agent
+- __Name__: The name of your agent.
+- __Aliases__: Alternate names or name spellings of your agent.
+- __Endpoint__: The URL endpoint where your agent is hosted.
+- __API Key__: The OpenAI API Key.
+- __Model__: The Model ID used to generate responses. For example, `gpt-4o-mini`.
+- __API Mode__: The OpenAI API used to communicate with your agent.
+  - `Chat Completions`: The Chat Completions API. Choose this for services that offer an OpenAI-compatible API, as most support Chat Completions.
+  - `Responses`: OpenAI's newer Responses API.
+- __Session Timeout__: The time in seconds that the agent remains active after it is awoken. Once awake, you can continue a conversation with the agent without saying the agent's name or alias each time you address it. The default is 30 seconds.
+- Click __Add Message__.
+  - Add messages that represent the system prompts for your agent.
+
+OpenAI agents can also use [MCP servers](#mcp-servers).
+
+#### Watson Agent
+- __Name__: The name of your agent.
+- __Service URL__: The base URL for the Watson service where your Watson agent is hosted.
+- __Assistant ID__: The ID of your Watson assistant.
+- __Environment ID__: The environment ID of the environment where the assistant is deployed.
+- __Version__: The API version date to use with the service, in "YYYY-MM-DD" format.
 
 ### MCP Servers
 Azure OpenAI and OpenAI agents support extensibility with [Model Context Protocol (MCP)](https://modelcontextprotocol.io) servers. An MCP server gives an agent tools it can use to look up information or take actions in other systems, such as checking a schedule, searching a parts catalog, or querying inventory.
