@@ -63,7 +63,7 @@ Yes. Any system that can make an HTTPS request can use the [Radio API](../apis/r
 Yes. SYNQ's own applications connect out of the box. [Call for Help](../call-for-help/intro.md), [Curbside](../curbside/intro.md) and [Order Up](../orderup/intro.md) events can be announced, including Call for Help [escalations](../call-for-help/settings.md#escalations) and [repeating alerts](../call-for-help/settings.md#repeating-alerts). See [Frontline Hero Initial Configuration](./settings.md#frontline-hero-initial-configuration) for setup. Other software can send its alerts through the [Radio API](../apis/radio.md).
 
 ### Can a customer or vendor send an alert to our radios and get a response?
-Yes. With [Call for Help](./radio-atc.md#call-for-help-integration), a customer presses a call button or scans a code, and the request is announced over the radio. An associate claims it by voice, for example by saying "I'm on it", and the customer's device shows that help is on the way. [Curbside](./radio-atc.md#curbside-integration) works the same way for pickup arrivals.
+Yes. With [Call for Help](./radio-atc.md#call-for-help-integration), a customer presses a call button or scans a code, and the request is announced over the radio. An associate claims it by voice, for example by saying "I've got it", and the customer's device shows that help is on the way. [Curbside](./radio-atc.md#curbside-integration) works the same way for pickup arrivals.
 
 Text messages sent to a Twilio number can also be announced over the radio. See [Twilio Webhook Integration](./radio-atc.md#twilio-webhook-integration).
 
@@ -76,7 +76,7 @@ Yes. Alerts from Call for Help, Curbside and Order Up can be delivered to your c
 SYNQ delivers alerts to [Microsoft Teams](../getting-started/microsoft-teams.md), [BlueFletch Messaging](../getting-started/bluefletch.md), [Retail Zipline](../getting-started/retail-zipline.md), [RingCentral](../getting-started/ringcentral.md) and [Zebra Workcloud Sync](../getting-started/zebra-workcloud-sync.md). See [Communication Platform](../requirements.md#communication-platform).
 
 ### If an alert goes to several places, does claiming it in one update the others?
-Yes. Radio users claim a request by voice, for example by saying "I'm on it", and app users claim it on their device. Either way, the request's status is updated everywhere it was delivered, and the customer's device shows that help is on the way. See [Associate Voice Actions](./radio-atc.md#associate-voice-actions).
+Yes. Radio users claim a request by voice, for example by saying "I've got it", and app users claim it on their device. Either way, the request's status is updated everywhere it was delivered, and the customer's device shows that help is on the way. See [Associate Voice Actions](./radio-atc.md#associate-voice-actions).
 
 By default, a claim made in an app is not announced over the radio. To have radio users hear when someone claims a Call for Help request, add the claimed state to the __States to Announce__. See [Call for Help Announcements](./settings.md#call-for-help-announcements).
 
