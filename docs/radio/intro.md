@@ -95,6 +95,7 @@ We can accommodate additional radio models so long as the model supports some fo
 ## Supported Speech Providers
 SYNQ Radio allows you to select your preferred cloud provider for speech-to-text and text-to-speech services.
 - Azure AI Services
+- Azure MAI
 - Azure Open AI
 - Cartesia
 - Deepgram
@@ -157,3 +158,5 @@ To access the transcript viewer:
 :::note
 Only Location and Organization Administrators are able to view radio transcripts.
 :::
+
+See [Transcript Access](./transcript-access.md) for downloads, the transcript API, and querying transcripts with AI tools.

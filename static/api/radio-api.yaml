@@ -28,7 +28,10 @@ components:
       name: api-key
       in: header
       description: >
-        Use the API key for your edge device.
+        Use an API key for your edge device.
+        Create keys on the edge device's API Keys tab, and grant each key only the scopes it needs.
+        Each endpoint lists the scope it requires.
+        See [API Keys](/docs/radio/settings#api-keys) for more information.
 
 paths:
   /webhooks/incoming/generic:
@@ -37,7 +40,7 @@ paths:
       description: >
         This endpoint allows you to play text as audio on the edge device.
       security:
-        - ApiKey: []
+        - ApiKey: [transcripts:edit]
       requestBody:
         required: true
         content:
@@ -59,8 +62,16 @@ paths:
                   example: "My External Application"
                 process:
                   type: boolean
-                  description: Indicated whether to process all voice handlers for this message.                
+                  description: Indicated whether to process all voice handlers for this message.
                   default: false
+                audioOutputIds:
+                  type: array
+                  items:
+                    type: string
+                  description: >
+                    The audio outputs to play the audio on: `primary` for the donor radio, or the ID of a transport (or transport channel, such as a Zello channel).
+                    Defaults to `["primary"]`.
+                  example: ["primary", "rtp-1"]
               required:
                 - edgeId
                 - text
@@ -97,6 +108,64 @@ paths:
                   error:
                     type: string
                     example: "The edge device was not found."
+
+  /edge/{edgeId}/transcript:
+    get:
+      summary: Get transcript
+      description: >
+        Returns a link to the transcript of the edge device for one day.
+        The transcript is a CSV file, and transcripts are stored by UTC day.
+        The link is valid for 24 hours.
+      security:
+        - ApiKey: [transcripts:view]
+      parameters:
+        - in: path
+          name: edgeId
+          schema:
+            type: string
+          required: true
+          description: Unique identifier for the SYNQ Radio edge device.
+          example: "6803a571-8904-441d-b2ec-6886e9307635"
+        - in: query
+          name: date
+          schema:
+            type: string
+            format: date
+          required: false
+          description: The UTC day to retrieve, in `YYYY-MM-DD` format. Defaults to today.
+          example: "2026-12-01"
+      responses:
+        '200':
+          description: Success Response.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  url:
+                    type: string
+                    description: A link to the transcript CSV file. Valid for 24 hours.
+                    example: "https://example.blob.core.windows.net/transcripts/6803a571-8904-441d-b2ec-6886e9307635/2026-12-01.csv?sv=..."
+        '403':
+          description: Not Authorized.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    example: "Invalid API KEY for edge ID: '6803a571-8904-441d-b2ec-6886e9307635'"
+        '404':
+          description: Not Found.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    example: "Transcript 2026-12-01 not found for 6803a571-8904-441d-b2ec-6886e9307635"
 
   /webhooks/incoming/twilio/{edgeId}:
     post:

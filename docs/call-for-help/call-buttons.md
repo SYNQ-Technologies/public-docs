@@ -107,7 +107,7 @@ Every time a call button communicates with the SYNQ cloud it reports its battery
 
 ## Mounting Buttons
 SYNQ Call For Help Buttons are versatile and intended to support a number of mounting situations.
-Before deploying your buttons you should give some though to where each button will be placed and what type of mounting application they will need.
+Before deploying your buttons you should give some thought to where each button will be placed and what type of mounting application they will need.
 
 ### Common Mounting Applications
 - Velcro
