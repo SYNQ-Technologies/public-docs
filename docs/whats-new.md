@@ -9,6 +9,9 @@ sidebar_position: 19
 - Radio users can now create and manage their own API keys for an edge device. Grant each key only the scopes it needs, such as __View transcripts__ for an AI tool that reads transcripts, and edit or revoke keys at any time. See [API Keys](radio/settings.md#api-keys).
 #### Fixes
 - 1864: Ensure code word adaptive cards posted to Teams wrap long text rather than truncate it.
+#### Documentation
+- New [Call for Help FAQ](call-for-help/faq.md) answering common questions about the customer experience, call button hardware, how staff are notified and respond, escalations and reporting.
+- New [Dispatch Boards](call-for-help/dispatch-boards.md) guide explaining how to create staff-facing boards of buttons for common tasks, share them with staff, and require scan to complete for each button.
 
 ### 2026-12-02
 #### Documentation

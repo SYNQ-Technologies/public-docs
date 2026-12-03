@@ -121,6 +121,12 @@ To create a new prompt:
 ## Displays
 See [Digital Call Buttons](./digital-call-buttons.md).
 
+## Call Buttons
+See [Call Buttons](./call-buttons.md).
+
+## Dispatch Boards
+See [Dispatch Boards](./dispatch-boards.md).
+
 ## Outcomes
 Outcomes are simple options presented to store associates to have them indicate how a call for help request was completed.
 
