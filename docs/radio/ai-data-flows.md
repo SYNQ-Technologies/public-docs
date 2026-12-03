@@ -1,5 +1,5 @@
 ---
-sidebar_position: 4
+sidebar_position: 6
 ---
 
 # AI and Data Flows
@@ -36,10 +36,11 @@ Transcripts are retained for **1 year** by default. This retention period can be
 
 SYNQ Radio does not store radio audio by default. Audio is converted to text and discarded.
 
-You can opt in to having audio stored, for either of two reasons:
+You can opt in to having audio stored for purposes such as:
 
 - **System diagnostics.** Stored audio lets us investigate audio quality, transcription accuracy, and hardware issues on your deployment.
 - **Speech-to-text fine tuning.** If you have engaged us to build a fine-tuned speech-to-text model, audio capture is how the training data is collected. See [Fine-Tuned Speech-to-Text Models](#fine-tuned-speech-to-text-models).
+- **Your own use cases.** You may want to keep audio for your own purposes, such as training, audits, or incident review.
 
 Stored audio is retained for **2 weeks** by default and then deleted. This retention period can be adjusted for your organization.
 

@@ -93,6 +93,10 @@ When a [repeating alert](../call-for-help/settings.md#repeating-alerts) is sent,
 ```
 
 ### Radio
+Radio webhooks are configured per edge device in [Radio Settings](../radio/settings.md#webhooks), where you choose which events each webhook receives. Every Radio payload has the same envelope. The `status` field identifies the event, and `details` always includes the `edge_id` of the device.
+
+#### Transcript Appended
+Sent for every entry added to the transcript. This includes speech heard on the radio, as well as messages SYNQ Radio plays over it, such as call button announcements and agent responses.
 ```json
 {
     "type": "radio",
@@ -103,6 +107,74 @@ When a [repeating alert](../call-for-help/settings.md#repeating-alerts) is sent,
         "text": "Cleanup on aisle 4.",
         "actor": "SYNQ Radio (Channel 2)",
         "timestamp": "2024-11-13T17:42:16Z"
+    }
+}
+```
+- `text`: The transcript entry.
+- `actor`: Who or what the entry came from.
+- `timestamp`: When the entry was added to the transcript.
+
+#### Code Word Triggered
+Sent when a [code word](../radio/settings.md#code-words) is heard, once its cancel window (if any) has passed without being cancelled.
+```json
+{
+    "type": "radio",
+    "created_at": "2024-11-13T17:42:44Z",
+    "status": "code-word-triggered",
+    "details": {
+        "edge_id": "6803a571-8904-441d-b2ec-6886e9307635",
+        "name": "Code Red",
+        "text": "We have a code red in the parking lot.",
+        "actor": "SYNQ Radio Agent (Code Word Module)"
+    }
+}
+```
+- `name`: The name of the code word.
+- `text`: The transcription that triggered the code word.
+- `actor`: Always `SYNQ Radio Agent (Code Word Module)`.
+
+#### Tone Detected
+Sent when the edge device hears signalling tones, such as DTMF digits or a radio call alert.
+```json
+{
+    "type": "radio",
+    "created_at": "2024-11-13T17:42:44Z",
+    "status": "tone-detected",
+    "details": {
+        "edge_id": "6803a571-8904-441d-b2ec-6886e9307635",
+        "toneType": "dtmf",
+        "value": "911",
+        "tones": [
+            { "type": "dtmf", "value": "9", "durationMs": 80, "timestampMs": 1000 },
+            { "type": "dtmf", "value": "1", "durationMs": 80, "timestampMs": 1200 },
+            { "type": "dtmf", "value": "1", "durationMs": 80, "timestampMs": 1400 }
+        ],
+        "timestamp": "2024-11-13T17:42:16Z"
+    }
+}
+```
+- `toneType`: The type of tone detected. One of:
+  - `dtmf`: DTMF digits.
+  - `motorola-cls`: A Motorola CLS call alert.
+  - `kenwood-pkt300`: A Kenwood PKT-300 call alert.
+- `value`: The values of all the tones joined together. For DTMF this is the digits, like `911`. For call alerts it is the call alert code, like `CA-01`.
+- `tones`: Each individual tone:
+  - `type`: The type of tone.
+  - `value`: The digit or call alert code.
+  - `durationMs`: How long the tone lasted, in milliseconds.
+  - `timestampMs`: When the tone started, in milliseconds since the start of the edge device's audio stream.
+- `timestamp`: When the tones were heard.
+- `sourceId`: Optional. Present when the tones were heard on an audio source other than the donor radio, such as a [push-to-talk](../radio/settings.md#push-to-talk) channel. It is the ID of that source's transport. Not present for tones heard on the donor radio.
+
+#### Online
+Sent when the edge device comes online, for example after a restart or a network outage.
+```json
+{
+    "type": "radio",
+    "created_at": "2024-11-13T17:42:44Z",
+    "status": "online",
+    "details": {
+        "edge_id": "6803a571-8904-441d-b2ec-6886e9307635"
     }
 }
 ```

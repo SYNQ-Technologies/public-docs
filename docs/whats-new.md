@@ -4,6 +4,13 @@ sidebar_position: 19
 
 # What's New
 
+### 2026-12-02
+#### Documentation
+- New [Radio FAQ](radio/faq.md) answering common questions about what SYNQ Radio can do, from transcription and keyword alerts to push-to-talk, AI agents and integrations.
+- New [Transcript Access](radio/transcript-access.md) guide covering every way to get at radio transcripts: the Transcript Viewer, daily and weekly downloads, the transcript API, webhooks, and AI tools such as Claude, Microsoft 365 Copilot, Claude Code and Codex.
+- New [API Keys](radio/settings.md#api-keys) section explaining how to create, edit and revoke API keys for an edge device.
+- [Radio webhook payloads](apis/webhooks.md#radio) now document the `code-word-triggered`, `tone-detected` and `online` events.
+
 ### 2026-11-26
 #### Features
 - Call for Help now provides more flexibility for escalations and repeating alerts.

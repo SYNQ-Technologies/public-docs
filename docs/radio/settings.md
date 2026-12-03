@@ -1,5 +1,5 @@
 ---
-sidebar_position: 11
+sidebar_position: 9
 ---
 
 # Settings
@@ -142,6 +142,15 @@ To change speech provider settings:
 - __Region__: The Azure [region name](https://aka.ms/csspeech/region). For example, `eastus`.
 - __Voice Name__: The [voice name](https://aka.ms/speech/tts-languages). For example, `en-US-JennyNeural`.
 - __Language__: The [language](https://aka.ms/speech/tts-languages) of the speech synthesizer. For example, `en-US`.
+- __Phrase List__: Words and phrases to help the service recognize terms specific to your stores, such as callsigns, staff names, and place names. Type a phrase and press __Enter__ to add it. Not shown when Azure is used only for text-to-speech in a [Composite](#composite) provider.
+
+### Azure MAI
+Azure MAI provides Microsoft's MAI-Transcribe speech-to-text models. It supports speech-to-text only, so it is available as the speech-to-text provider of a [Composite](#composite) provider type, paired with another provider for text-to-speech.
+- __Endpoint__: The custom subdomain endpoint of your Azure resource. For example, `https://example-resource.cognitiveservices.azure.com`.
+- __Subscription Key__: The Azure subscription key for the resource.
+- __Model__: ID of the speech-to-text model to use. One of `mai-transcribe-1.5`, `mai-transcribe-2` or `mai-transcribe-2-streaming`. Defaults to `mai-transcribe-1.5`.
+- __Language__: The language of the input audio. For example, `en-US`.
+- __Phrase List__: Words and phrases to help the service recognize terms specific to your stores, such as callsigns, staff names, and place names. Type a phrase and press __Enter__ to add it.
 
 ### Azure OpenAI
 - __API Key__: The Azure OpenAI API Key.
@@ -150,6 +159,7 @@ To change speech provider settings:
 - __STT Deployment__: ID of the speech-to-text model to use. For example, `gpt-4o-transcribe`.
 - __Language__: The ISO-639-1 language of the input audio. For example, `en`.
 - __Prompt__: The prompt to provide to the speech service. Write the prompt in the same language as the configured __Language__. A prompt written in a different language can cause the service to transcribe in that language instead.
+- __Phrase List__: Words and phrases to help the service recognize terms specific to your stores, such as callsigns, staff names, and place names. Type a phrase and press __Enter__ to add it.
 - __TTS Deployment__: ID of the text-to-speech model to use. For example, `gpt-4o-mini-tts`.
 - __Voice Name__: The voice name. For example, `alloy`.
 - __Instructions__: Additional instructions to control the voice of your generated audio.
@@ -191,6 +201,8 @@ To enable SYNQ Radio to work with Frontline Hero applications like Call for Help
         - By default it announces when Call for Help requests are created, escalated, and cancelled.
     2.  Optionally check the desired __Repeat Alerts to Announce__.
         - By default no repeat alerts are announced.
+    3.  Optionally set __Auto-complete after (seconds)__.
+        - When an associate says they are on the way to a Call for Help request, the request is automatically completed after this many seconds. Enter a value from `0` to `600`, where `0` turns off auto-completion. The default is `60` seconds.
 15. Toggle on/off announcements for Curbside.
     1.  Optionally check the desired __States to Announce__.
         - By default it announces when Curbside requests are created, and unreviewed.
@@ -251,7 +263,37 @@ To configure an agent:
 6. Click the __Save__ button on the form to commit your changes.
 
 ### MCP Servers
-Azure OpenAI and OpenAI agents support extensibility with [Model Context Protocol (MCP)](https://modelcontextprotocol.io) servers.
+Azure OpenAI and OpenAI agents support extensibility with [Model Context Protocol (MCP)](https://modelcontextprotocol.io) servers. An MCP server gives an agent tools it can use to look up information or take actions in other systems, such as checking a schedule, searching a parts catalog, or querying inventory.
+
+#### MCP Presets
+Presets connect an agent to SYNQ's own MCP servers without any further configuration.
+- __MyStore__: Connects the agent to MyStore for your location. This preset uses the __User Access Token__ configured on the [Frontline Hero](#frontline-hero) tab, so set that up first. If no token is configured, the preset is skipped.
+
+#### Adding an MCP Server
+To add an MCP server to an agent:
+1. Select the __Agents__ tab.
+2. Click __Add Agent__ to create an `Azure OpenAI` or `OpenAI` agent, or click the __Edit__ button of an existing one.
+3. To use a preset, check it under __MCP Presets__.
+4. To use any other MCP server, click __Add MCP Server__ under __MCP Servers__ and configure the following settings:
+   - __Name__: A name that identifies the server. It must start with a letter and contain only letters, numbers, hyphens (`-`) and underscores (`_`). For example, `inventory`.
+   - __URL__: The URL of the MCP server. It must use `https://`.
+   - __Auth Type__: How SYNQ Radio authenticates with the server:
+     - `None`: The server doesn't require authentication.
+     - `Bearer`: Enter the __Token__. It is sent as an `Authorization: Bearer <token>` header.
+     - `API Key`: Enter the __Header__ name and its __Value__. For example, a header of `x-api-key` and a value of your API key.
+5. Add more servers if needed. Click the delete button next to a server to remove it.
+6. Click the __OK__ button on the dialog.
+7. Click the __Save__ button on the form to commit your changes.
+
+Ask the agent a question that needs the new server to confirm it works, and check the response in the [Transcript Viewer](./intro.md#transcript-viewer).
+
+:::note
+MCP servers must use the Streamable HTTP transport, and must be reachable over HTTPS from the internet. SYNQ Radio and your AI provider connect to them from the cloud, not from your store's network.
+:::
+
+:::warning
+Agents use MCP tools without asking for confirmation. Only connect MCP servers you trust, and use credentials that allow only what the agent needs. For example, prefer read-only access unless the agent must make changes. Remember that anyone on the radio channel can ask the agent to use these tools.
+:::
 
 ### Implementing a Generic Agent
 To implement a generic agent all you need is a service that accepts a `POST` to a `/chat` endpoint with the following `application/json` payload:
@@ -423,3 +465,49 @@ To enable a webhook to send radio transcriptions to an external application:
 5. Select the desired webhook events to subscribe to. For example, `Transcript appended`.
 6. Click __Save__.
 7. See [Radio Webhooks API](../apis/webhooks.md#radio) for more details on the webhook payload.
+
+## API Keys
+API keys give external systems access to an edge device's public API, such as the [transcript API and AI tools](./transcript-access.md). Each key only has the scopes you grant it.
+
+### Scopes
+| Scope | Allows |
+| --- | --- |
+| __View transcripts__ (`transcripts:view`) | Reading transcripts through the [transcript API and MCP server](./transcript-access.md). |
+| __Edit transcripts__ (`transcripts:edit`) | Adding entries to transcripts, including playing text over the radio with the [Radio API](../apis/radio.md). |
+
+Grant only the scopes a key needs. For example, a key used by an AI tool to read transcripts needs only __View transcripts__.
+
+### Creating an API Key
+1. Select the __Settings__ tab from the sidebar.
+2. Select the desired device.
+3. Select the __API Keys__ tab.
+4. Click __Create API Key__.
+5. Enter a __Label__ that identifies who or what will use the key. For example, `Claude Code - Jordan`.
+6. Select the __Scopes__ the key needs.
+7. Click __Create API Key__.
+8. Copy the key and store it somewhere secure, such as a password manager.
+
+:::warning
+The key is shown only once. If you lose it, revoke it and create a new one.
+:::
+
+:::tip
+Create a separate key for each person or system. You can then revoke one without affecting the others.
+:::
+
+### Editing an API Key
+You can change a key's label and scopes. The key itself does not change, so anything already using it keeps working with the new scopes.
+1. Select the __API Keys__ tab.
+2. Click the __Edit__ button next to the key.
+3. Change the __Label__ or __Scopes__.
+4. Click __Save__.
+
+### Revoking an API Key
+Revoke a key when it is no longer needed or may have been exposed. Anything using the key loses access immediately. This cannot be undone.
+1. Select the __API Keys__ tab.
+2. Click the __Revoke__ button next to the key.
+3. Click __Revoke__ to confirm.
+
+:::note
+Keys labeled __Edge device__ are used by the radio kit itself to connect to SYNQ. They cannot be edited or revoked.
+:::
