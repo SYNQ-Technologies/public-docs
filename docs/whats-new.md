@@ -4,6 +4,10 @@ sidebar_position: 19
 
 # What's New
 
+### 2026-12-03
+#### Features
+- Radio users can now create and manage their own API keys for an edge device. Grant each key only the scopes it needs, such as __View transcripts__ for an AI tool that reads transcripts, and edit or revoke keys at any time. See [API Keys](radio/settings.md#api-keys).
+
 ### 2026-12-02
 #### Documentation
 - New [Radio FAQ](radio/faq.md) answering common questions about what SYNQ Radio can do, from transcription and keyword alerts to push-to-talk, AI agents and integrations.
