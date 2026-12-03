@@ -11,17 +11,13 @@ Convert digital help requests into audio notifications for associates, who can u
 - Turn digital inputs into voice notifications.
 - Manage tasks with voice prompts.
 - Push real-time updates to customer devices.
-- Integration with Call for Help and Curbside.
+- Integration with Call for Help, Curbside and Order Up.
+
+Before you turn on any of these integrations, complete the [Frontline Hero Initial Configuration](./settings.md#frontline-hero-initial-configuration). This sets up MyStore to send requests to SYNQ Radio and connects SYNQ Radio to MyStore.
 
 ## Call for Help Integration
 
-To enable Call for Help over the radio:
-1. Sign into __MyStore__ as a Location Administrator
-1. Select __Location Config__
-1. Scroll down to __Webhooks__
-1. Configure the __Webhook URL__ to point to your instance. For example:
-   - `https://your-synq-radio-instance.domain.com/webhooks/incoming/frontline-hero`
-1. Check the __Enable Call for Help Webhooks__ checkbox
+To turn on Call for Help over the radio and choose what gets announced, see [Call for Help Announcements](./settings.md#call-for-help-announcements).
 
 By default the following Call for Help events get announced over the radio:
 - `created` New request
@@ -37,6 +33,8 @@ The full list of available Call for Help events that can be announced are:
 - `cancelled` Customer cancelled request
 - `timed_out` A request was not serviced and has timed out
 
+You can also announce repeat alerts for requests that are still waiting. See [Call for Help Announcements](./settings.md#call-for-help-announcements).
+
 ### Associate Voice Actions
 An associate can claim a Call for Help request by speaking numerous variations of the following into their radio:
 - I'm on it
@@ -45,20 +43,32 @@ An associate can claim a Call for Help request by speaking numerous variations o
 
 An associate can indicate that they are on their way to service a Call for Help request by speaking numerous variations of the following into their radio:
 - I'm on my way
+- I'm on my way to `<button-name>`
+  - Where `<button-name>` is the name of the call button.
 - I'm heading there now
+
+When an associate says they are on their way, the request is automatically completed after 60 seconds by default. To change or turn off this delay, see [Call for Help Announcements](./settings.md#call-for-help-announcements).
 
 ## Curbside Integration
 
-To enable Curbside over the radio:
-1. Sign into __MyStore__ as a Location Administrator
-2. Select __Location Config__
-3. Scroll down to __Webhooks__
-4. Configure the __Webhook URL__ to point to your instance. For example:
-   - `https://your-synq-radio-instance.domain.com/webhooks/incoming/frontline-hero`
-5. Check the __Enable Curbside Webhooks__ checkbox
+To turn on Curbside over the radio and choose what gets announced, see [Curbside Announcements](./settings.md#curbside-announcements).
 
 By default the following Curbside events get announced over the radio:
 - `created` New request
+- `unreviewed_escalation` A request has not been reviewed and was escalated
+
+The full list of available Curbside events that can be announced are:
+- `created` New request
+- `claimed` An associate claimed the request
+- `completed` An associate completed the request
+- `unreviewed_escalation` A request has not been reviewed and was escalated
+- `undelivered_escalation` A request has not been delivered and was escalated
+
+## Order Up Integration
+
+To turn on Order Up over the radio, see [Order Up Announcements](./settings.md#order-up-announcements).
+
+Order Up announces when new orders are created.
 
 ## Twilio Webhook Integration
 You can use Twilio webhooks to relay text messages to a Twilio number to SYNQ Radio and announce the message over the radio.

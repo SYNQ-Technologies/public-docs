@@ -10,13 +10,16 @@ Unlock the hidden potential of your existing radios with SYNQ's Radio Agent. Emp
 Garner never before captured insights from your in-store radio traffic with our AI-powered agent that captures, converts, and analyzes radio traffic.
 - Analyze radio traffic with AI.
 - Identify trends from in-store voice data.
-- Trigger automatic actions with keyword flagging.
-- Connect agents with live data and services using Model Context Protocol (MCP) servers.
+- Trigger automatic actions with keyword flagging. See [Code Words](./settings.md#code-words).
+- Connect agents with live data and services using Model Context Protocol (MCP) servers. See [MCP Servers](./settings.md#mcp-servers).
 
 ## Supported AI Agents
 - Azure OpenAI
 - IBM Watsonx
-- Generic
+- [Generic](./settings.md#implementing-a-generic-agent)
 - OpenAI
 
 SYNQ aims to be agnostic of the type of agent to allow you to bring your own agent if you so desire. Get in touch with us at contact@synqtech.com and let us know what types of agents your organization uses. 
+
+## Setting Up an Agent
+Agents are configured on the __Agents__ tab of the SYNQ Radio settings. See [Agent Configuration](./settings.md#agent-configuration) for the settings each agent type requires.

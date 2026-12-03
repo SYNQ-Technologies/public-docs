@@ -178,7 +178,10 @@ Azure MAI provides Microsoft's MAI-Transcribe speech-to-text models. It supports
 Most speech providers offer both speech-to-text and text-to-speech capabilities. The __Composite__ provider type allows you to select one provider type for speech-to-text and a different type for text-to-speech.
 
 ## Frontline Hero
-To enable SYNQ Radio to work with Frontline Hero applications like Call for Help and Curbside:
+SYNQ Radio can announce requests from Frontline Hero applications like Call for Help, Curbside and Order Up. See [Radio Air Traffic Control](./radio-atc.md) for an overview of how these integrations work over the radio. Complete the [initial configuration](#frontline-hero-initial-configuration) first, then turn on announcements for each application you use.
+
+### Frontline Hero Initial Configuration
+First, configure MyStore to send webhooks to SYNQ Radio:
 1. Sign into __MyStore__ as Location Administrator.
 2. Select __Configure Store__ from the sidebar.
 3. Scroll down to the __Webhooks__ section.
@@ -190,30 +193,50 @@ To enable SYNQ Radio to work with Frontline Hero applications like Call for Help
    - Curbside
    - Picking Utility/Order Up
 7. Click __Update Location Settings__ at the bottom of the page.
-8. Select __Manage Users__ from the sidebar and follow the instructions to [create a service account](../mystore/user-management.md#service-accounts) and generate a [Personal Access Token](../mystore/user-management.md#personal-access-tokens).
-9. Select __Radio__ from the sidebar.
-10. Select __Settings__.
-11. Select the desired edge device.
-12. Click the __Edit__ button.
-13. Select the __Frontline Hero__ tab.
-14. Toggle on/off announcements for Call for Help.
-    1.  Optionally check the desired __States to Announce__.
-        - By default it announces when Call for Help requests are created, escalated, and cancelled.
-    2.  Optionally check the desired __Repeat Alerts to Announce__.
-        - By default no repeat alerts are announced.
-    3.  Optionally set __Auto-complete after (seconds)__.
-        - When an associate says they are on the way to a Call for Help request, the request is automatically completed after this many seconds. Enter a value from `0` to `600`, where `0` turns off auto-completion. The default is `60` seconds.
-15. Toggle on/off announcements for Curbside.
-    1.  Optionally check the desired __States to Announce__.
-        - By default it announces when Curbside requests are created, and unreviewed.
-16. Toggle on/off announcements for Order Up.
-    - Order Up only announces when new Order Up orders are created.
-17. Enter the __Personal Access Token__ from above as the __User Access Token__.
-18. Enter the __Verification Token__ from above as the __Webhook Validation Secret__.
-19. Click __Save__.
+
+Next, create a user that SYNQ Radio acts as when it updates requests:
+1. Select __Manage Users__ from the sidebar.
+2. Follow the instructions to [create a service account](../mystore/user-management.md#service-accounts) and generate a [Personal Access Token](../mystore/user-management.md#personal-access-tokens).
+
+Finally, connect SYNQ Radio to MyStore:
+1. Select __Radio__ from the sidebar.
+2. Select __Settings__.
+3. Select the desired edge device.
+4. Click the __Edit__ button.
+5. Select the __Frontline Hero__ tab.
+6. Enter the __Personal Access Token__ from above as the __User Access Token__.
+7. Enter the __Webhook Secret__ from above as the __Webhook Validation Secret__.
+8. Click __Save__.
+
+### Call for Help Announcements
+To configure Call for Help announcements:
+1. Open the __Frontline Hero__ tab of the edge device, as described in [Frontline Hero Initial Configuration](#frontline-hero-initial-configuration).
+2. Toggle on announcements for Call for Help.
+3. Optionally check the desired __States to Announce__.
+   - By default it announces when Call for Help requests are created, escalated, and cancelled.
+4. Optionally check the desired __Repeat Alerts to Announce__.
+   - By default no repeat alerts are announced.
+5. Optionally set __Auto-complete after (seconds)__.
+   - When an associate says they are on the way to a Call for Help request, the request is automatically completed after this many seconds. Enter a value from `0` to `600`, where `0` turns off auto-completion. The default is `60` seconds.
+6. Click __Save__.
+
+### Curbside Announcements
+To configure Curbside announcements:
+1. Open the __Frontline Hero__ tab of the edge device, as described in [Frontline Hero Initial Configuration](#frontline-hero-initial-configuration).
+2. Toggle on announcements for Curbside.
+3. Optionally check the desired __States to Announce__.
+   - By default it announces when Curbside requests are created, and unreviewed.
+4. Click __Save__.
+
+### Order Up Announcements
+To configure Order Up announcements:
+1. Open the __Frontline Hero__ tab of the edge device, as described in [Frontline Hero Initial Configuration](#frontline-hero-initial-configuration).
+2. Toggle on announcements for Order Up.
+   - Order Up only announces when new Order Up orders are created.
+3. Click __Save__.
 
 ## Agents
-SYNQ Radio can talk to a variety of off-the-shelf and custom agents. Agent configuration typically requires:
+SYNQ Radio can talk to a variety of off-the-shelf and custom agents. See [Radio Agent](./radio-agent.md) for an overview of what agents can do and which types are supported. Agent configuration typically requires:
 - Name that identifies the agent and acts as a wake word.
 - Connection settings like a URL and API Key.
 - Model setting that define what type of LLM model to use.
