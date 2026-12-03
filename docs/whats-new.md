@@ -7,6 +7,8 @@ sidebar_position: 19
 ### 2026-12-03
 #### Features
 - Radio users can now create and manage their own API keys for an edge device. Grant each key only the scopes it needs, such as __View transcripts__ for an AI tool that reads transcripts, and edit or revoke keys at any time. See [API Keys](radio/settings.md#api-keys).
+#### Fixes
+- 1864: Ensure code word adaptive cards posted to Teams wrap long text rather than truncate it.
 
 ### 2026-12-02
 #### Documentation
