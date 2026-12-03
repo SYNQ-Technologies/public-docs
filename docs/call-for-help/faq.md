@@ -11,8 +11,14 @@ Common questions about what Call for Help can do, with links to the details.
 ### Do customers need an app to ask for help?
 No. Customers press a [call button](./call-buttons.md), or scan a [digital call button](./digital-call-buttons.md) QR code with their own phone. The QR code opens a web page in the phone's browser, so there's nothing to install. See [Customer Experience](./intro.md#customer-experience).
 
+### Can we create a QR code that customers scan to request help?
+Yes. That's exactly what a [digital call button](./digital-call-buttons.md) is. Create one in MyStore, choose the options customers can pick from, then download the QR code to print on signage. See [Create a Digital Call Button display](./digital-call-buttons.md#create-a-digital-call-button-display).
+
 ### What's the difference between call buttons and digital call buttons?
 A [call button](./call-buttons.md) is a physical, battery-powered button the customer presses. It sends a single, preset request, and its lights show the customer the request's progress. A [digital call button](./digital-call-buttons.md) is a QR code that opens a web page where the customer chooses from up to four types of help, or types their own request if you allow [custom input](./digital-call-buttons.md#custom-input). Both deliver requests to staff in the same way.
+
+### Can we use call buttons and QR codes in the same store?
+Yes. You can use physical [call buttons](./call-buttons.md) in some areas and [digital call buttons](./digital-call-buttons.md) in others. Requests from both reach staff the same way, follow the same escalation settings and appear together in [reporting](./reporting.md).
 
 ### Can customers see the progress of their request?
 Yes. On a digital call button, a tracking page shows when the request is received, claimed and when an associate is on the way. You can also show customers when their request has been escalated. See [Customer Experience](./digital-call-buttons.md#customer-experience) and [Customer Facing Escalations](./digital-call-buttons.md#customer-facing-escalations). On a call button, the button's lights show the request's progress.
@@ -49,7 +55,7 @@ Yes. SYNQ Radio reads requests aloud over the radio, and associates can claim th
 Yes. Each call button and digital call button can send requests to its own channel, such as Automotive, Deli or Paint, and its escalations to a separate management channel. Anything without its own channel goes to your default channels. See [Channels](./settings.md#channels).
 
 ### Can staff send common tasks to each other?
-Yes. A [dispatch board](./dispatch-boards.md) is a staff-facing page with a grid of buttons for common tasks, such as collecting shopping carts or cleaning up a spill. Pressing a button sends the task to the right team, just like a customer request. Share a link to the board with your staff, or have them open it from the __SYNQ Apps__ tab in Microsoft Teams. Only signed-in staff can open a dispatch board, so customers can't use it.
+Yes. A [dispatch board](./dispatch-boards.md) is a staff-facing page with a grid of buttons for common tasks, such as requesting cashier backup or calling for help at the receiving dock. Pressing a button sends the task to the right team, just like a customer request. Share a link to the board with your staff, or have them open it from the __SYNQ Apps__ tab in Microsoft Teams. Only signed-in staff can open a dispatch board, so customers can't use it.
 
 ### How do we know an associate actually reached the customer?
 Turn on [Scan to Complete](./settings.md#scan-to-complete). The associate must scan the barcode on the call button or display the request came from before they can complete it, which they can only do by going there. Associates without a scanner can type the code printed below the barcode instead. This also records accurate arrival times for reporting. Scan to Complete is available on Microsoft Teams and Zebra Workcloud Sync.

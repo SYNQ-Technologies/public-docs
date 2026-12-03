@@ -3,7 +3,7 @@ sidebar_position: 5
 ---
 
 # Dispatch Boards
-Dispatch boards are staff-facing web pages that show a configurable grid of digital call buttons. They give staff a quick way to send common tasks to the right team, such as collecting shopping carts, cleaning up a spill or asking for help at a register. Each button press is delivered to staff in the same way as any other Call for Help request.
+Dispatch boards are staff-facing web pages that show a configurable grid of digital call buttons. They give staff a quick way to send common tasks to the right team, such as requesting cashier backup at the front end or calling for help at the receiving dock. Each button press is delivered to staff in the same way as any other Call for Help request.
 
 Dispatch boards are set up much like [digital call buttons](./digital-call-buttons.md).
 
@@ -29,7 +29,7 @@ To create a new dispatch board:
 9. Click __Create Board__.
 
 :::tip
-Use the __Notification Channel__ and __Escalation Channel__ of a button to send that task to a different team from the rest of the board. For example, send a "Spill cleanup" button to a Maintenance channel.
+Use the __Notification Channel__ and __Escalation Channel__ of a button to send that task to a different team from the rest of the board. For example, send a "Receiving dock" button to a Receiving channel.
 :::
 
 ## Edit or Delete a Dispatch Board
