@@ -6,7 +6,7 @@ title: Reporting and Analytics
 The Call for Help Dashboard allows you to view and analyze the key metrics of your call buttons and displays to gain valuable insights into how your customers request help and how your staff respond to those requests.
 
 ### Access the Dashboard
-1. Sign into __MyStore__ as a Location Administrator
+1. Sign into __MyStore__ as a Location Administrator, or as a user with the [Dashboard Viewer](../mystore/user-management.md#permissions) permission
 2. Select __Call for Help__
 3. Select __Dashboard__
 

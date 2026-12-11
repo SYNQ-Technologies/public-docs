@@ -66,6 +66,19 @@ To approve user access to a store location requested by a Microsoft account:
 3. Click the __Your store has N Microsoft users who requested access...__ link.
 4. For each user, verify the role to assign and click __Approve User__ or __Decline User__.
 
+## Permissions
+In addition to their role, you can explicitly grant a user permissions for specific features:
+- __Dashboard Viewer__: Can view the [Call for Help Dashboard](../call-for-help/reporting.md), but can't see or edit any settings.
+- __Radio Viewer__: Can view radio transcripts.
+- __Radio Admin__: Can view radio transcripts and change radio settings.
+
+### Assign Additional Permissions
+To grant a user additional permissions:
+1. Sign into __MyStore__ as an Organization or Location Administrator.
+2. Select __Manage Users__.
+3. Click the __Edit__ button of the desired user.
+4. In the __Permission Groups__ section, toggle on each permission you want to grant, such as __Dashboard Viewer__.
+
 ## Password Reset
 So long as a user has registered with a valid email address they are able to reset their own password. 
 1. Sign into __MyStore__.

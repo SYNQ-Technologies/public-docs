@@ -18,7 +18,7 @@ SYNQ Radio transcribes all the traffic it hears, as well as every message it pla
 The Transcript Viewer shows the transcript for one channel and day.
 
 To open the Transcript Viewer:
-1. Sign into __MyStore__ as a Location Administrator.
+1. Sign into __MyStore__ as a Location Administrator or a user with a radio permission.
 2. Select __Radio__.
 3. Select the desired channel and date.
 

@@ -61,7 +61,7 @@ If the SSID and password are unchanged from the last time a `wifi.conf` was appl
 
 To confirm the device is online:
 
-1. Sign into __MyStore__ as a Location Administrator.
+1. Sign into __MyStore__ as a Location Administrator or a user with a radio permission.
 2. Select __Radio__. The Transcript Viewer opens to the first channel and current date.
 3. Speak a test phrase into a radio tuned to the same channel as the donor radio. For example, "testing-testing 1-2-3".
 4. You should see the transcription of your test phrase appear.

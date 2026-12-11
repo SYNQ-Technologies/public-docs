@@ -26,7 +26,7 @@ Yes. Each speech and AI service SYNQ Radio uses can be set to a service your org
 ## Transcription and Records
 
 ### Can we transcribe our radio traffic for training, audit, HR or future AI projects?
-Yes. SYNQ Radio transcribes all traffic heard on the channel, as well as every message it plays over the radio. Administrators can browse transcripts by channel and date in the [Transcript Viewer](./intro.md#transcript-viewer). Transcripts are kept for 1 year by default, and this period can be adjusted.
+Yes. SYNQ Radio transcribes all traffic heard on the channel, as well as every message it plays over the radio. Administrators and users granted radio permissions can browse transcripts by channel and date in the [Transcript Viewer](./intro.md#transcript-viewer). Transcripts are kept for 1 year by default, and this period can be adjusted.
 
 To send transcripts into your own systems as they happen, such as a data warehouse, HR platform or AI dataset, subscribe to [transcription webhooks](./settings.md#webhooks). You can also download a day or week of transcripts as a CSV file, or retrieve them with the transcript API. See [Transcript Access](./transcript-access.md) for all the options.
 
@@ -44,7 +44,7 @@ Yes, if you opt in. By default, SYNQ Radio converts audio to text and then disca
 Stored audio is kept for 2 weeks by default, and this period can be adjusted. See [Radio Audio](./ai-data-flows.md#radio-audio).
 
 ### Who can see transcripts?
-Only Location Administrators and Organization Administrators, and you decide who holds those roles. See [Access Controls](./ai-data-flows.md#access-controls).
+Only Location Administrators, Organization Administrators, and any user explicitly granted the __Radio Viewer__ or __Radio Admin__ permission. You decide who holds those roles and permissions. See [Assign Additional Permissions](../mystore/user-management.md#assign-additional-permissions) and [Access Controls](./ai-data-flows.md#access-controls).
 
 ## Keyword Alerts
 

@@ -4,6 +4,23 @@ sidebar_position: 19
 
 # What's New
 
+### 2026-12-11
+#### Features
+- You can now grant the __Dashboard Viewer__ permission to any user in MyStore. __Dashboard Viewer__ can see the [Call for Help Dashboard](call-for-help/reporting.md) but can't see or edit any settings, so staff can review Call for Help metrics without being made a Location or Organization Administrator. See [Permissions](mystore/user-management.md#permissions).
+
+### 2026-12-10
+#### Features
+- Radio edge status reporting now reports on OS boot time, serial port, and radio charging state.
+
+### 2026-12-09
+#### Features
+- You can now explicitly grant the __Radio Viewer__ and __Radio Admin__ permissions to any user in MyStore. __Radio Viewer__ can view transcripts, and __Radio Admin__ can also change radio settings, so staff can get radio access without being made a Location or Organization Administrator. See [Permissions](mystore/user-management.md#permissions).
+- Radio now supports the Microsoft MAI-Transcribe-2.5 speech-to-text model on the Azure MAI speech provider. See [Azure MAI](radio/settings.md#azure-mai).
+#### Fixes
+- 1747: Survey dashboard does not load.
+- 1894: Show Location Administrators a read-only view of organization-level Call for Help prompts, rather than an edit form that failed on save.
+- 1896: Improve performance of Call for Help web UI request list.
+
 ### 2026-12-03
 #### Features
 - Radio users can now create and manage their own API keys for an edge device. Grant each key only the scopes it needs, such as __View transcripts__ for an AI tool that reads transcripts, and edit or revoke keys at any time. See [API Keys](radio/settings.md#api-keys).

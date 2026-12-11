@@ -52,7 +52,7 @@ Data can also be deleted on request, ahead of its retention period.
 
 ## Access Controls
 
-Within your organization, you control who can see radio data. Transcripts are visible only to Location Administrators and Organization Administrators, and you decide who holds those roles. See [Transcript Viewer](./intro.md#transcript-viewer) and [User Management](../mystore/user-management.md).
+Within your organization, you control who can see radio data. Transcripts are visible only to Location Administrators, Organization Administrators, and any user explicitly granted the __Radio Viewer__ or __Radio Admin__ permission. You decide who holds those roles and permissions. See [Transcript Viewer](./intro.md#transcript-viewer) and [Assign Additional Permissions](../mystore/user-management.md#assign-additional-permissions).
 
 Within SYNQ, access is limited to staff whose role requires it: those responsible for maintaining the production environment, and those supporting your organization.
 

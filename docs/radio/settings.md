@@ -8,7 +8,7 @@ Configuration of your SYNQ radio device is managed through the transcript viewer
 
 ## Signing In
 To access the transcript viewer:
-1. Sign into __MyStore__ as a Location Administrator.
+1. Sign into __MyStore__ as a Location Administrator or a user with the __Radio Admin__ permission.
 2. Select __Radio__.
 
 ## Making Changes
@@ -55,7 +55,7 @@ Audio Analysis is the most reliable way to tune volume levels. It shows you what
 When Audio Analysis is enabled, entries in the transcript view include an audio player and a waveform visualization of the captured audio. You can play back the capture, inspect its waveform, and download it as a `.wav` file.
 
 To enable Audio Analysis:
-1. Sign into __MyStore__ as a Location Administrator.
+1. Sign into __MyStore__ as a Location Administrator or a user with the __Radio Admin__ permission.
 2. Select __Radio__.
 3. Select the desired channel and date.
 4. Click the __⋮__ menu and select __Enable Audio Analysis__.
@@ -148,7 +148,7 @@ To change speech provider settings:
 Azure MAI provides Microsoft's MAI-Transcribe speech-to-text models. It supports speech-to-text only, so it is available as the speech-to-text provider of a [Composite](#composite) provider type, paired with another provider for text-to-speech.
 - __Endpoint__: The custom subdomain endpoint of your Azure resource. For example, `https://example-resource.cognitiveservices.azure.com`.
 - __Subscription Key__: The Azure subscription key for the resource.
-- __Model__: ID of the speech-to-text model to use. One of `mai-transcribe-1.5`, `mai-transcribe-2` or `mai-transcribe-2-streaming`. Defaults to `mai-transcribe-1.5`.
+- __Model__: ID of the speech-to-text model to use. One of `mai-transcribe-1.5`, `mai-transcribe-2`, `mai-transcribe-2-streaming` or `mai-transcribe-2.5`. Defaults to `mai-transcribe-1.5`.
 - __Language__: The language of the input audio. For example, `en-US`.
 - __Phrase List__: Words and phrases to help the service recognize terms specific to your stores, such as callsigns, staff names, and place names. Type a phrase and press __Enter__ to add it.
 
