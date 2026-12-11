@@ -151,12 +151,12 @@ To connect SYNQ Radio to a PA receiver:
 SYNQ Radio provides a transcript of all the radio traffic it receives. This transcript also includes all messages played over the radios (like call button announcements, or responses to agentic queries). 
 
 To access the transcript viewer:
-1. Sign into __MyStore__ as a Location Administrator.
+1. Sign into __MyStore__ as a Location Administrator or a user with a radio permission.
 2. Select __Radio__.
 3. Select the desired channel and date. 
 
 :::note
-Only Location and Organization Administrators are able to view radio transcripts.
+Location and Organization Administrators can view radio transcripts, as can any user explicitly granted the __Radio Viewer__ or __Radio Admin__ permission. See [Permissions](../mystore/user-management.md#permissions).
 :::
 
 See [Transcript Access](./transcript-access.md) for downloads, the transcript API, and querying transcripts with AI tools.

@@ -43,7 +43,7 @@ Yes. [Pulse IoT devices](./pulse-iot-devices.md) use the same hardware as call b
 ## Staff and Notifications
 
 ### How are associates notified of a request?
-Requests are delivered to the communication platform your staff already use, such as Microsoft Teams or Zebra Workcloud Sync. Associates see which button the request came from, where the customer is and what they need, then claim it so the rest of the team knows it's handled. See [Associate Experience](./intro.md#associate-experience) and [Communication Platform](../requirements.md#communication-platform).
+Requests are delivered to the communication platform your staff already use, such as Microsoft Teams or Zebra Workcloud Sync, and can also be announced over two-way radios with [SYNQ Radio](../radio/radio-atc.md). Associates learn which button the request came from, where the customer is and what they need, then claim it so the rest of the team knows it's handled. See [Associate Experience](./intro.md#associate-experience) and [Communication Platform](../requirements.md#communication-platform).
 
 ### Do staff need a SYNQ app to respond to requests?
 No. Staff respond from the communication platform they already use. For example, they claim a request from an interactive adaptive card in Microsoft Teams, from a To-Do in Zebra Workcloud Sync, or by voice over a two-way radio with [SYNQ Radio](../radio/radio-atc.md). See [Communication Platform](../requirements.md#communication-platform).

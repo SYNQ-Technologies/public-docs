@@ -109,7 +109,7 @@ The mounting hardware (screws and wall anchors) are not included.
    5. Verify that the red LED power indicator illuminates on radio adapter.
 10. Wait one minute.
     1.  Depending on your settings you may hear a "SYNQ Radio (Channel #) is online." announcement after approximately 10 seconds.
-11. Sign into __MyStore__ as a Location Administrator.
+11. Sign into __MyStore__ as a Location Administrator or a user with a radio permission.
     1.  Select __Radio__.
     2.  The Transcript Viewer opens to the first channel and current date.
     3.  Select the desired channel if you have multiple radio kits. 
