@@ -12,7 +12,7 @@ Common questions about what SYNQ Radio can do, with links to the details.
 Most likely. SYNQ Radio connects to one of your existing radios, called the donor radio, through a headset jack adapter. There's no need to replace your fleet. See [Supported Radio Models](./intro.md#supported-radio-models). If your model isn't on the list, contact us at contact@synqtech.com. Any radio with an external headset jack can usually be supported.
 
 ### What do we need on site?
-You need the SYNQ Radio kit, a donor radio, 110V power and an Ethernet connection with outbound HTTPS access. No inbound network access is required. See [Requirements](./intro.md#requirements) and [Installation](./installation.md).
+You need the SYNQ Radio kit, a donor radio, 110V power and an Ethernet connection with outbound internet access. No inbound network access is required. See [Requirements](./intro.md#requirements) and [Installation](./installation.md).
 
 ### Can SYNQ Radio connect to our public address system?
 Yes. The radio kit can play announcements over the PA and listen to PA pages. See [Public Address Systems](./intro.md#public-address-systems).

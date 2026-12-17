@@ -45,6 +45,10 @@ The radio kit needs to make outbound requests to the internet via the Ethernet c
 - Outbound ports: 443.
 - The radio kit does not require any inbound network access.
 
+SYNQ uses a remote management service to support and maintain the radio kit. It requires:
+- Outbound TCP and UDP on port 5938.
+- Outbound TCP and UDP access to `master*.teamviewer.com` and `router*.teamviewer.com`, if your firewall filters by host name.
+
 ## Supported Radio Models
 Our growing list of tested and supported radio models:
 - Advanced Wireless

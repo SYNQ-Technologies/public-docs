@@ -3,6 +3,31 @@ sidebar_position: 19
 ---
 
 # What's New
+### 2026-12-17
+#### Features
+- The steps of the Call for Help scan to complete process are now configurable, so you can ask staff only for the information you need. You can turn each of these steps on or off. See [Scan to Complete](call-for-help/settings.md#scan-to-complete).
+  - __I've arrived__
+  - __Did you find the customer?__
+  - __Is the customer buying a product?__
+  - __Scan products__
+- When you turn off the mascot images, each scan to complete step now shows a simple icon instead.
+#### Fixes
+- Patched PHP vulnerabilities:
+  - [CVE-2026-128988](https://github.com/php/php-src/security/advisories/GHSA-8w5p-3fr7-83xp)
+  - [CVE-2026-150630](https://github.com/php/php-src/security/advisories/GHSA-q3c8-9r63-7m6r)
+  - [CVE-2026-150691](https://github.com/php/php-src/security/advisories/GHSA-72xx-jh52-448m)
+  - [CVE-2026-151070](https://github.com/php/php-src/security/advisories/GHSA-2pc2-jj6q-5rph)
+  - [CVE-2026-151113](https://github.com/php/php-src/security/advisories/GHSA-6mvj-rw88-vq2q)
+
+### 2026-12-16
+#### Fixes
+- 1944: Scan to complete final page can show incorrect wording about the window auto-closing.
+- 2022: OrderUp picking order page white screen.
+
+### 2026-12-14
+#### Features
+- You can now give each call button and call button hub an optional __Number__, a positive whole number such as `1`, `2` or `3`. Use the number as an easy-to-read label on the hardware, so it's quicker to match buttons and hubs to their settings during installation, or when moving a button or giving it a new purpose. See [Modify Call Button Properties](call-for-help/call-buttons.md#modify-call-button-properties).
+- The Call for Help and Text for Help request lists in MyStore now load faster and open on the last 24 hours of activity. To see an earlier day, pick it from the new date picker instead of paging through your entire history.
 
 ### 2026-12-11
 #### Features

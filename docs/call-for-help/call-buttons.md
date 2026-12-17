@@ -82,6 +82,7 @@ To add a new call button to your Call for Help system:
      :::tip
      The MAC Address is printed on a label on the back of the button.
      :::
+   - Number (optional): A positive whole number, such as `1`, `2` or `3`, to label the button with. Write the number on the hardware so it's easy to match the button to its settings during installation, or when you move the button or give it a new purpose.
    - Prompt
    - Notification Channel
    - Escalations Channel
@@ -89,7 +90,7 @@ To add a new call button to your Call for Help system:
 
 
 ## Modify Call Button Properties
-To change properties of a call button, such as the Name, Location, or Notification Channel:
+To change properties of a call button, such as the Name, Number, Location, or Notification Channel:
 1. Sign into __MyStore__
 2. Select __Call for Help__
 3. Select __Settings__
