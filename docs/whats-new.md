@@ -3,13 +3,16 @@ sidebar_position: 19
 ---
 
 # What's New
+### 2026-12-18
+#### Features
+- Support delivery of multi-part Curbside orders on the same day with matching Order # and PIN.
 ### 2026-12-17
 #### Features
 - The steps of the Call for Help scan to complete process are now configurable, so you can ask staff only for the information you need. You can turn each of these steps on or off. See [Scan to Complete](call-for-help/settings.md#scan-to-complete).
-  - __I've arrived__
-  - __Did you find the customer?__
-  - __Is the customer buying a product?__
-  - __Scan products__
+  - I've arrived
+  - Did you find the customer?
+  - Is the customer buying a product?
+  - Scan products
 - When you turn off the mascot images, each scan to complete step now shows a simple icon instead.
 #### Fixes
 - Patched PHP vulnerabilities:
@@ -18,6 +21,7 @@ sidebar_position: 19
   - [CVE-2026-150691](https://github.com/php/php-src/security/advisories/GHSA-72xx-jh52-448m)
   - [CVE-2026-151070](https://github.com/php/php-src/security/advisories/GHSA-2pc2-jj6q-5rph)
   - [CVE-2026-151113](https://github.com/php/php-src/security/advisories/GHSA-6mvj-rw88-vq2q)
+- 2034 - Teams reports "Unable to reach app" when claiming a request.
 
 ### 2026-12-16
 #### Fixes
