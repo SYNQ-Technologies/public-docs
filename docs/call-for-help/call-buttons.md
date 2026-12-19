@@ -28,6 +28,7 @@ The Call Buttons communicate with the Hub over Wi-Fi.
 The Call Button Hub requires the following:
 - An Ethernet connection that provides both network connectivity and Power over Ethernet (PoE)
 - Network must have DHCP enabled
+  - If you need the hub to always use the same IP address, create a DHCP reservation (also called MAC binding) for it. The hub's MAC address is printed on a sticker on the device.
 - Network must allow access to Google Public DNS IP addresses: `8.8.8.8` and `8.8.4.4` on port `53`
 - Network must allow access to Google Public Network Time Protocol (NTP) server `time.google.com` on port `123`
 - Network must allow access to SYNQ's cloud services `callforhelp.synqtech.com` on port `443`
